@@ -95,7 +95,6 @@ const Login = () => {
             <div className="form-group">
               <label htmlFor="username">Username</label>
               <div className="input-wrapper">
-                <UserIcon className="input-icon" />
                 <input
                   type="text"
                   id="username"
@@ -112,7 +111,6 @@ const Login = () => {
             <div className="form-group">
               <label htmlFor="password">Password</label>
               <div className="input-wrapper">
-                <Lock className="input-icon" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   id="password"
