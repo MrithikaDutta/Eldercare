@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Star, MapPin, Clock, Phone, Calendar, User, Mail, X } from 'lucide-react';
+import { Star, MapPin, Clock, Phone, Calendar, User, Mail, X, Shield, CheckCircle } from 'lucide-react';
 
 const ServiceCard = ({ provider }) => {
   const [showBookingModal, setShowBookingModal] = useState(false);
@@ -38,8 +38,6 @@ const ServiceCard = ({ provider }) => {
         service_provider: provider.id
       };
 
-      console.log('Booking payload:', payload);
-
       const response = await fetch('http://localhost:8000/api/bookings/customer/', {
         method: 'POST',
         headers: {
@@ -50,7 +48,6 @@ const ServiceCard = ({ provider }) => {
       });
 
       const data = await response.json();
-      console.log('Booking response:', data);
 
       if (!response.ok) {
         throw new Error(data?.detail || 'Booking failed');
@@ -64,7 +61,6 @@ const ServiceCard = ({ provider }) => {
       }, 2000);
 
     } catch (error) {
-      console.error('Booking error:', error);
       setBookingError(error.message);
     } finally {
       setIsLoading(false);
@@ -73,146 +69,121 @@ const ServiceCard = ({ provider }) => {
 
   return (
     <>
-      <div className="provider-card">
-        <div className="provider-avatar">
-          <div className="avatar-circle">
-            <User size={40} />
+      <div className="provider-card-modern">
+        <div className="card-top">
+          <div className="avatar-wrapper">
+             <div className="avatar-circle-modern">
+                <User size={32} />
+             </div>
+             {provider.is_available && <div className="status-indicator online"></div>}
           </div>
-          <div className="provider-rating">
-            <Star className="star filled" />
-            <span>4.5</span>
+          <div className="rating-badge">
+            <Star size={14} fill="currentColor" />
+            <span>4.9</span>
           </div>
         </div>
         
-        <div className="provider-content">
-          <div className="provider-header">
+        <div className="card-body">
+          <div className="provider-info-header">
             <h3>{provider.username}</h3>
-            <p className="provider-specialty">Service Provider</p>
-          </div>
-          
-          <div className="provider-info">
-            <div className="info-item">
-              <Mail size={16} />
-              <span>{provider.email}</span>
+            <div className="vetted-badge">
+               <Shield size={12} />
+               <span>Vetted</span>
             </div>
-            {provider.phone && (
-              <div className="info-item">
-                <Phone size={16} />
-                <span>{provider.phone}</span>
-              </div>
-            )}
-            {provider.city && (
-              <div className="info-item">
-                <MapPin size={16} />
-                <span>{provider.city}</span>
-              </div>
-            )}
           </div>
+          <p className="provider-category">Senior Care Specialist</p>
           
-          <div className="provider-services">
-            <span className="service-tag">Personal Care</span>
-            <span className="service-tag">Companionship</span>
-            <span className="service-tag">Household Support</span>
-          </div>
-          
-          <div className="provider-stats">
-            <div className="stat">
-              <span className="stat-value">{provider.is_available ? 'Available' : 'Unavailable'}</span>
-              <span className="stat-label">Status</span>
+          <div className="provider-meta">
+            <div className="meta-item">
+              <MapPin size={14} />
+              <span>{provider.city || 'Remote'}</span>
             </div>
-            <div className="stat">
-              <span className="stat-value">$25-35</span>
-              <span className="stat-label">Per Hour</span>
+            <div className="meta-item">
+              <Clock size={14} />
+              <span>$25/hr</span>
             </div>
           </div>
           
-          <div className="provider-actions">
-            <button 
-              onClick={() => setShowBookingModal(true)}
-              className="btn btn-primary"
-              disabled={!provider.is_available}
-            >
-              <Calendar size={16} />
-              Book Now
-            </button>
-            <button className="btn btn-secondary">
-              <Phone size={16} />
-              Quick Contact
-            </button>
+          <div className="provider-tags">
+            <span className="tag-pill">Personal Care</span>
+            <span className="tag-pill">Companionship</span>
           </div>
+        </div>
+        
+        <div className="card-footer-modern">
+           <Link to={`/service/${provider.id}`} className="btn-text">View Profile</Link>
+           <button 
+             onClick={() => setShowBookingModal(true)}
+             className="btn btn-primary btn-sm"
+             disabled={!provider.is_available}
+           >
+             Book Now
+           </button>
         </div>
       </div>
 
       {/* Booking Modal */}
       {showBookingModal && (
-        <div className="modal-overlay" onClick={() => setShowBookingModal(false)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <h3>Book {provider.username}</h3>
+        <div className="modal-overlay-modern" onClick={() => setShowBookingModal(false)}>
+          <div className="modal-content-modern" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header-modern">
+              <div className="modal-title">
+                 <h3>Book Appointment</h3>
+                 <p>with {provider.username}</p>
+              </div>
               <button 
-                className="modal-close"
+                className="close-btn-modern"
                 onClick={() => setShowBookingModal(false)}
               >
                 <X size={20} />
               </button>
             </div>
             
-            <form onSubmit={handleBookingSubmit} className="booking-form">
-              {bookingError && (
-                <div className="error-message">
-                  {bookingError}
-                </div>
-              )}
-              
-              {bookingSuccess && (
-                <div className="success-message">
-                  Booking successful! Redirecting...
-                </div>
-              )}
+            <form onSubmit={handleBookingSubmit} className="modal-form-modern">
+              {bookingError && <div className="alert error">{bookingError}</div>}
+              {bookingSuccess && <div className="alert success">Booking successful!</div>}
 
-              <div className="form-group">
-                <label htmlFor="date">Date</label>
-                <input
-                  type="date"
-                  id="date"
-                  name="date"
-                  value={bookingData.date}
-                  onChange={handleBookingChange}
-                  required
-                  min={new Date().toISOString().split('T')[0]}
-                />
+              <div className="form-grid">
+                <div className="form-group-modern">
+                  <label>Preferred Date</label>
+                  <input
+                    type="date"
+                    name="date"
+                    value={bookingData.date}
+                    onChange={handleBookingChange}
+                    required
+                    min={new Date().toISOString().split('T')[0]}
+                  />
+                </div>
+
+                <div className="form-group-modern">
+                  <label>Preferred Time</label>
+                  <input
+                    type="time"
+                    name="time"
+                    value={bookingData.time}
+                    onChange={handleBookingChange}
+                    required
+                  />
+                </div>
               </div>
 
-              <div className="form-group">
-                <label htmlFor="time">Time</label>
-                <input
-                  type="time"
-                  id="time"
-                  name="time"
-                  value={bookingData.time}
-                  onChange={handleBookingChange}
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="message">Message (Optional)</label>
+              <div className="form-group-modern">
+                <label>Message for Provider</label>
                 <textarea
-                  id="message"
                   name="message"
                   value={bookingData.message}
                   onChange={handleBookingChange}
-                  placeholder="Any special requirements or notes..."
+                  placeholder="Tell the provider about your specific needs..."
                   rows="3"
                 />
               </div>
 
-              <div className="modal-actions">
+              <div className="modal-actions-modern">
                 <button
                   type="button"
                   className="btn btn-secondary"
                   onClick={() => setShowBookingModal(false)}
-                  disabled={isLoading}
                 >
                   Cancel
                 </button>
@@ -221,7 +192,7 @@ const ServiceCard = ({ provider }) => {
                   className="btn btn-primary"
                   disabled={isLoading}
                 >
-                  {isLoading ? 'Booking...' : 'Confirm Booking'}
+                  {isLoading ? 'Processing...' : 'Confirm Booking'}
                 </button>
               </div>
             </form>

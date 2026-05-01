@@ -12,6 +12,13 @@ from .serializers import ServiceProviderSerializer, BookingSerializer, ViewBooki
 
 
 class ServiceProviderView(APIView):
+    """
+    API view to retrieve all available service providers.
+
+    GET:
+    - Returns a list of service providers where user_type is 'service_provider' and is_available is True.
+    - On error, returns a 500 status with the error message.
+    """
 
     def get(self, request):
         try:

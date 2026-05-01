@@ -2,400 +2,144 @@ import { useState, useEffect } from 'react';
 import { 
   Calendar, Users, Star, DollarSign, Clock, MessageSquare, 
   Bell, Settings, TrendingUp, CheckCircle, AlertCircle, 
-  Phone, Mail, MapPin, Award, Heart, Shield, User
+  Phone, Mail, MapPin, Award, Heart, Shield, User, Plus, ArrowRight
 } from 'lucide-react';
+import DashboardSidebar from '../components/DashboardSidebar';
 
 const ProviderDashboard = () => {
-  const [activeTab, setActiveTab] = useState('overview');
-
-  const [bookings, setBookings] = useState([]);
-  const [loadingBookings, setLoadingBookings] = useState(false);
-  const [bookingsError, setBookingsError] = useState(null);
+  const [userData, setUserData] = useState(null);
 
   useEffect(() => {
-    setLoadingBookings(true);
-    setBookingsError(null);
-    const access = localStorage.getItem('access');
-    fetch('http://localhost:8000/api/bookings/provider/', {
-      headers: {
-        'Authorization': access ? `Bearer ${access}` : undefined,
-      },
-    })
-      .then(res => {
-        if (!res.ok) throw new Error('Failed to fetch bookings');
-        return res.json();
-      })
-      .then(data => setBookings(data))
-      .catch(err => setBookingsError(err.message))
-      .finally(() => setLoadingBookings(false));
+    const user = JSON.parse(localStorage.getItem('user'));
+    setUserData(user);
   }, []);
 
-  // Calculate stats from bookings
-  const stats = {
-    totalClients: [...new Set(bookings.map(b => b.customer?.id))].length,
-    activeBookings: bookings.length,
-    monthlyEarnings: 0, // Not available from API
-    rating: 0, // Not available from API
-    completedServices: 0, // Not available from API
-    responseRate: 0 // Not available from API
-  };
-
-  const processSteps = [
-    {
-      step: 1,
-      title: "Complete Your Profile",
-      description: "Add your qualifications, certifications, and experience",
-      icon: <User />,
-      status: "completed"
-    },
-    {
-      step: 2,
-      title: "Get Verified",
-      description: "Background check and credential verification",
-      icon: <Shield />,
-      status: "completed"
-    },
-    {
-      step: 3,
-      title: "Set Your Availability",
-      description: "Define your working hours and service areas",
-      icon: <Calendar />,
-      status: "completed"
-    },
-    {
-      step: 4,
-      title: "Receive Bookings",
-      description: "Get matched with clients who need your services",
-      icon: <Bell />,
-      status: "active"
-    },
-    {
-      step: 5,
-      title: "Provide Care",
-      description: "Deliver exceptional care services to your clients",
-      icon: <Heart />,
-      status: "active"
-    },
-    {
-      step: 6,
-      title: "Get Paid",
-      description: "Receive payments directly to your account",
-      icon: <DollarSign />,
-      status: "active"
-    }
+  const stats = [
+    { label: 'Total Earnings', value: '$4,250', icon: <DollarSign />, color: '#10b981' },
+    { label: 'Active Clients', value: '8', icon: <Users />, color: 'var(--primary-600)' },
+    { label: 'Avg Rating', value: '4.9', icon: <Star />, color: '#f59e0b' },
+    { label: 'Hours Worked', value: '160', icon: <Clock />, color: '#6366f1' }
   ];
 
-  const benefits = [
-    {
-      title: "Flexible Schedule",
-      description: "Work when you want, set your own hours",
-      icon: <Clock />
-    },
-    {
-      title: "Competitive Pay",
-      description: "Earn $20-65 per hour based on your expertise",
-      icon: <DollarSign />
-    },
-    {
-      title: "Verified Clients",
-      description: "All clients are background checked for your safety",
-      icon: <Shield />
-    },
-    {
-      title: "Professional Growth",
-      description: "Build your reputation and expand your client base",
-      icon: <TrendingUp />
-    },
-    {
-      title: "Direct Communication",
-      description: "Connect directly with families who need your help",
-      icon: <MessageSquare />
-    },
-    {
-      title: "Insurance Coverage",
-      description: "Protected by our comprehensive insurance policy",
-      icon: <Award />
-    }
+  const pendingRequests = [
+    { id: 1, client: 'Robert Fox', service: 'Companionship', date: 'May 16, 2025', time: '9:00 AM' },
+    { id: 2, client: 'Jane Cooper', service: 'Personal Care', date: 'May 17, 2025', time: '11:30 AM' }
   ];
 
   return (
-    <div className="dashboard-page">
-      <div className="container">
-        <div className="dashboard-container">
-          {/* Dashboard Header */}
-          <div className="dashboard-header">
-            <div className="dashboard-welcome">
-              <h1>Welcome back, Sarah!</h1>
-              <p>Here's what's happening with your care services today</p>
-            </div>
-            <div className="dashboard-actions">
-              <button className="btn btn-secondary">
-                <Settings size={16} />
-                Settings
-              </button>
-              <button className="btn btn-primary">
-                <Calendar size={16} />
-                View Schedule
-              </button>
-            </div>
+    <div className="dashboard-layout">
+      <DashboardSidebar userType="provider" />
+      
+      <main className="dashboard-main">
+        <header className="dashboard-header-modern">
+          <div className="header-info">
+            <h1>Provider Dashboard</h1>
+            <p>Hello {userData?.first_name || 'Provider'}, you have 2 new service requests today.</p>
           </div>
-
-          {/* Dashboard Navigation */}
-          <div className="dashboard-nav">
-            <button 
-              className={`nav-tab ${activeTab === 'overview' ? 'active' : ''}`}
-              onClick={() => setActiveTab('overview')}
-            >
-              Overview
-            </button>
-            <button 
-              className={`nav-tab ${activeTab === 'process' ? 'active' : ''}`}
-              onClick={() => setActiveTab('process')}
-            >
-              How It Works
-            </button>
-            <button 
-              className={`nav-tab ${activeTab === 'benefits' ? 'active' : ''}`}
-              onClick={() => setActiveTab('benefits')}
-            >
-              Benefits
-            </button>
-            <button 
-              className={`nav-tab ${activeTab === 'bookings' ? 'active' : ''}`}
-              onClick={() => setActiveTab('bookings')}
-            >
-              My Bookings
+          <div className="header-actions">
+            <button className="btn btn-primary">
+              <Plus size={20} />
+              Manage Services
             </button>
           </div>
+        </header>
 
-          {/* Dashboard Content */}
-          <div className="dashboard-content">
-            {activeTab === 'overview' && (
-              <>
-                {/* Stats Grid */}
-                <div className="stats-grid">
-                  <div className="stat-card">
-                    <div className="stat-icon">
-                      <Users />
-                    </div>
-                    <div className="stat-info">
-                      <h3>{stats.totalClients}</h3>
-                      <p>Total Clients</p>
-                    </div>
-                  </div>
-                  <div className="stat-card">
-                    <div className="stat-icon">
-                      <Calendar />
-                    </div>
-                    <div className="stat-info">
-                      <h3>{stats.activeBookings}</h3>
-                      <p>Active Bookings</p>
-                    </div>
-                  </div>
-                  <div className="stat-card">
-                    <div className="stat-icon">
-                      <DollarSign />
-                    </div>
-                    <div className="stat-info">
-                      <h3>${stats.monthlyEarnings}</h3>
-                      <p>This Month</p>
-                    </div>
-                  </div>
-                  <div className="stat-card">
-                    <div className="stat-icon">
-                      <Star />
-                    </div>
-                    <div className="stat-info">
-                      <h3>{stats.rating}</h3>
-                      <p>Average Rating</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Recent Activity */}
-                <div className="dashboard-section">
-                  <h2>Recent Bookings</h2>
-                  <div className="bookings-list">
-                    {loadingBookings && <div>Loading bookings...</div>}
-                    {bookingsError && <div className="error-message">{bookingsError}</div>}
-                    {!loadingBookings && !bookingsError && bookings.length === 0 && (
-                      <div>No bookings found.</div>
-                    )}
-                    {!loadingBookings && !bookingsError && bookings.slice(0, 3).map(booking => (
-                      <div key={booking.id} className="booking-item">
-                        <div className="booking-info">
-                          <h4>{booking.customer?.username}</h4>
-                          <p>{booking.message}</p>
-                          <div className="booking-details">
-                            <span>{booking.date} at {booking.time}</span>
-                          </div>
-                        </div>
-                        <div className="booking-status">
-                          <span className="status-badge confirmed">Confirmed</span>
-                          <div className="booking-actions">
-                            <button className="btn-icon">
-                              <Phone size={16} />
-                            </button>
-                            <button className="btn-icon">
-                              <MessageSquare size={16} />
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </>
-            )}
-
-            {activeTab === 'process' && (
-              <div className="process-section">
-                <div className="section-header">
-                  <h2>How ElderCare Companions Works for Providers</h2>
-                  <p>Follow these simple steps to start earning as a care provider</p>
-                </div>
-                
-                <div className="process-steps">
-                  {processSteps.map((step, index) => (
-                    <div key={index} className={`process-step ${step.status}`}>
-                      <div className="step-number">{step.step}</div>
-                      <div className="step-icon">{step.icon}</div>
-                      <div className="step-content">
-                        <h3>{step.title}</h3>
-                        <p>{step.description}</p>
-                        {step.status === 'completed' && (
-                          <div className="step-status">
-                            <CheckCircle size={16} />
-                            <span>Completed</span>
-                          </div>
-                        )}
-                        {step.status === 'active' && (
-                          <div className="step-status active">
-                            <AlertCircle size={16} />
-                            <span>In Progress</span>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="process-cta">
-                  <h3>Ready to Get Started?</h3>
-                  <p>Complete your profile and start receiving booking requests today</p>
-                  <button className="btn btn-primary btn-large">
-                    Complete Profile Setup
-                  </button>
-                </div>
+        <section className="stats-grid-dashboard">
+          {stats.map((stat, index) => (
+            <div key={index} className="stat-widget">
+              <div className="widget-icon" style={{ color: stat.color, backgroundColor: stat.color + '15' }}>
+                {stat.icon}
               </div>
-            )}
+              <div className="widget-info">
+                <h3>{stat.value}</h3>
+                <p>{stat.label}</p>
+              </div>
+              <div className="widget-trend">
+                <TrendingUp size={16} />
+                <span>+8%</span>
+              </div>
+            </div>
+          ))}
+        </section>
 
-            {activeTab === 'benefits' && (
-              <div className="benefits-section">
-                <div className="section-header">
-                  <h2>Why Choose ElderCare Companions?</h2>
-                  <p>Discover the advantages of being part of our care provider network</p>
-                </div>
-                
-                <div className="benefits-grid">
-                  {benefits.map((benefit, index) => (
-                    <div key={index} className="benefit-card">
-                      <div className="benefit-icon">{benefit.icon}</div>
-                      <h3>{benefit.title}</h3>
-                      <p>{benefit.description}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="testimonial-section">
-                  <h3>What Our Providers Say</h3>
-                  <div className="testimonials-grid">
-                    <div className="testimonial-card">
-                      <div className="stars">
-                        {[...Array(5)].map((_, i) => (
-                          <Star key={i} className="star filled" />
-                        ))}
-                      </div>
-                      <p>"ElderCare Companions has given me the flexibility to work on my own terms while making a real difference in people's lives."</p>
-                      <div className="testimonial-author">
-                        <strong>Maria Rodriguez</strong>
-                        <span>Companion Caregiver</span>
+        <div className="dashboard-content-grid">
+          <div className="content-left">
+            <section className="dashboard-card-modern">
+              <div className="card-header">
+                <h2>New Service Requests</h2>
+                <span className="badge-count">2 New</span>
+              </div>
+              <div className="requests-list-modern">
+                {pendingRequests.map(request => (
+                  <div key={request.id} className="request-row">
+                    <div className="client-info-mini">
+                      <div className="avatar-placeholder">{request.client[0]}</div>
+                      <div>
+                        <h4>{request.client}</h4>
+                        <p>{request.service}</p>
                       </div>
                     </div>
-                    <div className="testimonial-card">
-                      <div className="stars">
-                        {[...Array(5)].map((_, i) => (
-                          <Star key={i} className="star filled" />
-                        ))}
+                    <div className="request-time-info">
+                      <div className="time-item">
+                        <Calendar size={14} />
+                        <span>{request.date}</span>
                       </div>
-                      <p>"The platform connects me with families who truly value quality care. It's rewarding both personally and financially."</p>
-                      <div className="testimonial-author">
-                        <strong>Dr. Michael Chen</strong>
-                        <span>Medical Care Provider</span>
+                      <div className="time-item">
+                        <Clock size={14} />
+                        <span>{request.time}</span>
                       </div>
+                    </div>
+                    <div className="request-actions">
+                      <button className="btn-small btn-secondary">Decline</button>
+                      <button className="btn-small btn-primary">Accept</button>
                     </div>
                   </div>
-                </div>
+                ))}
               </div>
-            )}
+            </section>
 
-            {activeTab === 'bookings' && (
-              <div className="bookings-section">
-                <div className="section-header">
-                  <h2>My Bookings</h2>
-                  <p>Manage your current and upcoming appointments</p>
-                </div>
-                
-                <div className="bookings-filters">
-                  <button className="filter-btn active">All</button>
-                  <button className="filter-btn">Pending</button>
-                  <button className="filter-btn">Confirmed</button>
-                  <button className="filter-btn">Completed</button>
-                </div>
+            <section className="dashboard-card-modern">
+              <div className="card-header">
+                <h2>Performance Overview</h2>
+              </div>
+              <div className="performance-chart-placeholder">
+                 <div className="placeholder-text">Earnings & Hours Chart</div>
+              </div>
+            </section>
+          </div>
 
-                <div className="bookings-list detailed">
-                  {loadingBookings && <div>Loading bookings...</div>}
-                  {bookingsError && <div className="error-message">{bookingsError}</div>}
-                  {!loadingBookings && !bookingsError && bookings.length === 0 && (
-                    <div>No bookings found.</div>
-                  )}
-                  {!loadingBookings && !bookingsError && bookings.map(booking => (
-                    <div key={booking.id} className="booking-card">
-                      <div className="booking-header">
-                        <h4>{booking.customer?.username}</h4>
-                        <span className="status-badge confirmed">Confirmed</span>
-                      </div>
-                      <div className="booking-details">
-                        <div className="detail-item">
-                          <Calendar size={16} />
-                          <span>{booking.date}</span>
-                        </div>
-                        <div className="detail-item">
-                          <Clock size={16} />
-                          <span>{booking.time}</span>
-                        </div>
-                        <div className="detail-item">
-                          <Heart size={16} />
-                          <span>{booking.message}</span>
-                        </div>
-                      </div>
-                      <div className="booking-actions">
-                        <button className="btn btn-secondary">
-                          <MessageSquare size={16} />
-                          Message Client
-                        </button>
-                        <button className="btn btn-primary">
-                          View Details
-                        </button>
-                      </div>
+          <div className="content-right">
+            <section className="dashboard-card-modern status-card-modern">
+              <div className="card-header">
+                <h3>Availability</h3>
+              </div>
+              <div className="availability-toggle">
+                <div className="status-indicator online"></div>
+                <span>Accepting New Clients</span>
+                <button className="toggle-btn active"></button>
+              </div>
+            </section>
+
+            <section className="dashboard-card-modern">
+              <div className="card-header">
+                <h3>Upcoming Schedule</h3>
+              </div>
+              <div className="mini-schedule">
+                 <div className="schedule-item-mini">
+                    <div className="date-box">
+                       <span className="day">15</span>
+                       <span className="month">MAY</span>
                     </div>
-                  ))}
-                </div>
+                    <div className="schedule-info">
+                       <h4>Robert Fox</h4>
+                       <p>9:00 AM - 12:00 PM</p>
+                    </div>
+                 </div>
               </div>
-            )}
+            </section>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 };

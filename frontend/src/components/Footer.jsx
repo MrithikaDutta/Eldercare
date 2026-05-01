@@ -1,67 +1,71 @@
-import { Heart, Phone, Mail, MapPin, Facebook, Twitter, Instagram } from 'lucide-react';
+import { Heart, Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin, ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="footer">
       <div className="footer-container">
-        <div className="footer-content">
-          <div className="footer-section">
-            <div className="footer-logo">
-              <Heart className="logo-icon" />
-              <span>ElderCare Companions</span>
-            </div>
+        <div className="footer-grid">
+          <div className="footer-column brand-col">
+            <Link to="/" className="footer-logo">
+              <Heart className="logo-icon" fill="currentColor" />
+              <span>ElderCare</span>
+            </Link>
             <p className="footer-description">
-              Providing compassionate, professional care services for seniors. 
-              Your loved ones deserve the best care, and we're here to help.
+              Elevating senior care through compassion and technology. We connect families with professional companions to ensure your loved ones thrive at home.
             </p>
-            <div className="social-links">
-              <a href="#" aria-label="Facebook"><Facebook /></a>
-              <a href="#" aria-label="Twitter"><Twitter /></a>
-              <a href="#" aria-label="Instagram"><Instagram /></a>
-            </div>
           </div>
           
-          <div className="footer-section">
-            <h3>Quick Links</h3>
+          <div className="footer-column">
+            <h3>Company</h3>
             <ul>
-              <li><a href="/">Home</a></li>
-              <li><a href="/about">About Us</a></li>
-              <li><a href="/services">Services</a></li>
-              <li><a href="#contact">Contact</a></li>
+              <li><Link to="/about">About Us</Link></li>
+              <li><Link to="/careers">Careers</Link></li>
+              <li><Link to="/blog">Blog</Link></li>
+              <li><Link to="/contact">Contact</Link></li>
             </ul>
           </div>
           
-          <div className="footer-section">
+          <div className="footer-column">
             <h3>Services</h3>
             <ul>
-              <li><a href="/services">Personal Care</a></li>
-              <li><a href="/services">Companionship</a></li>
-              <li><a href="/services">Medical Support</a></li>
-              <li><a href="/services">Household Help</a></li>
+              <li><Link to="/services?category=personal">Personal Care</Link></li>
+              <li><Link to="/services?category=companion">Companionship</Link></li>
+              <li><Link to="/services?category=medical">Medical Support</Link></li>
+              <li><Link to="/services?category=household">Household Help</Link></li>
             </ul>
           </div>
           
-          <div className="footer-section">
-            <h3>Contact Info</h3>
-            <div className="contact-info">
-              <div className="contact-item">
-                <Phone size={16} />
-                <span>(555) 123-4567</span>
-              </div>
-              <div className="contact-item">
-                <Mail size={16} />
-                <span>info@eldercare.com</span>
-              </div>
-              <div className="contact-item">
-                <MapPin size={16} />
-                <span>123 Care Street, City, ST 12345</span>
-              </div>
-            </div>
+          <div className="footer-column">
+            <h3>Support</h3>
+            <ul>
+              <li><Link to="/help">Help Center</Link></li>
+              <li><Link to="/safety">Safety Center</Link></li>
+              <li><Link to="/privacy">Privacy Policy</Link></li>
+              <li><Link to="/terms">Terms of Service</Link></li>
+            </ul>
           </div>
         </div>
         
         <div className="footer-bottom">
-          <p>&copy; 2025 ElderCare Companions. All rights reserved.</p>
+          <div className="footer-bottom-content">
+            <div className="footer-copyright">
+              <p>&copy; {currentYear} ElderCare Companions. All rights reserved.</p>
+              <div className="footer-bottom-links">
+                <Link to="/cookies">Cookies</Link>
+                <Link to="/accessibility">Accessibility</Link>
+              </div>
+            </div>
+            
+            <div className="social-links-bottom">
+              <a href="#" className="social-icon-sm" aria-label="Facebook"><Facebook size={18} /></a>
+              <a href="#" className="social-icon-sm" aria-label="Twitter"><Twitter size={18} /></a>
+              <a href="#" className="social-icon-sm" aria-label="Instagram"><Instagram size={18} /></a>
+              <a href="#" className="social-icon-sm" aria-label="LinkedIn"><Linkedin size={18} /></a>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
