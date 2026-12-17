@@ -1,72 +1,31 @@
-import { ArrowRight, Search, Heart, Shield, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, HeartHandshake, MessageCircle, Footprints, ShoppingBag } from 'lucide-react';
 
-const Hero = () => {
+export default function Hero() {
   return (
-    <section className="hero">
-      <div className="hero-container">
-        <div className="hero-content">
-          <div className="hero-badge">
-            <Heart size={16} fill="currentColor" />
-            <span>Trusted by 500+ Families</span>
+    <section className="ec-hero" aria-labelledby="ec-hero-title">
+      <div className="ec-container ec-hero-grid">
+        <div className="ec-hero-copy">
+          <p className="ec-eyebrow"><HeartHandshake size={19} aria-hidden="true" /> Care. Connection. Companionship.</p>
+          <h1 id="ec-hero-title">Growing older doesn't mean <span>growing alone.</span></h1>
+          <p className="ec-lead">Find meaningful companionship and everyday support for yourself or someone you love.</p>
+          <div className="ec-actions">
+            <Link to="/services" className="ec-button ec-button-primary">Find a companion <ArrowRight size={20} aria-hidden="true" /></Link>
+            <Link to="/about" className="ec-button ec-button-outline">Learn about ElderCare</Link>
           </div>
-          <h1>Compassionate Care for Your <span>Loved Ones</span></h1>
-          <p>
-            Connect with professional companions who provide more than just care—they provide connection, dignity, and peace of mind.
-          </p>
-          
-          <div className="hero-actions">
-            <Link to="/services" className="btn btn-primary btn-large">
-              Find a Companion
-              <ArrowRight size={20} />
-            </Link>
-            <Link to="/about" className="btn btn-secondary btn-large">
-              How it Works
-            </Link>
-          </div>
-
-          <div className="hero-trust">
-            <div className="trust-item">
-              <Shield size={20} />
-              <span>Vetted & Insured</span>
-            </div>
-            <div className="trust-item">
-              <Clock size={20} />
-              <span>24/7 Support</span>
-            </div>
-          </div>
+          <p className="ec-note">Non-medical companionship, centred on your needs.</p>
         </div>
-
-        <div className="hero-visual">
-          <div className="visual-wrapper">
-            <div className="main-image">
-               {/* Placeholder for a high-quality image background */}
-               <div className="image-placeholder">
-                  <Heart size={120} color="var(--primary-200)" />
-               </div>
-            </div>
-            <div className="floating-card stat-card">
-              <div className="card-icon">
-                <Heart fill="white" />
-              </div>
-              <div className="card-info">
-                <strong>4.9/5</strong>
-                <span>Average Rating</span>
-              </div>
-            </div>
-            <div className="floating-card user-card">
-              <div className="user-avatars">
-                <div className="avatar"></div>
-                <div className="avatar"></div>
-                <div className="avatar"></div>
-              </div>
-              <span>Join 2k+ Users</span>
-            </div>
+        <div className="ec-hero-panel">
+          <div className="ec-panel-mark"><HeartHandshake size={48} strokeWidth={1.5} aria-hidden="true" /></div>
+          <p className="ec-eyebrow">Meaningful moments</p>
+          <h2>Little things make a big difference.</h2>
+          <div className="ec-panel-list">
+            <div><MessageCircle aria-hidden="true" /><span>A friendly conversation</span></div>
+            <div><Footprints aria-hidden="true" /><span>A walk together</span></div>
+            <div><ShoppingBag aria-hidden="true" /><span>Help with everyday errands</span></div>
           </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}

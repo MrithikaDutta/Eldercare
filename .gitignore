@@ -123,3 +123,26 @@ GitHub.sublime-settings
 !*/migrations/__init__.py
 env/
 env
+
+# Python environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Local database and uploaded images
+*.sqlite3
+/core/profile_pictures/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies
+node_modules/
+dist/
+
+# Development backups
+/frontend/src-backup/
+/frontend/ElderCare_Source.zip

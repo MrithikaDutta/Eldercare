@@ -1,0 +1,364 @@
+
+/* =========================================
+   ELDERCARE REGISTRATION
+========================================= */
+
+.ec-register-page .ec-auth-layout {
+  max-width: 1180px;
+}
+
+.ec-register-page .ec-auth-brand {
+  margin-bottom: 28px;
+}
+
+.ec-register-page .ec-auth-form {
+  gap: 20px;
+}
+
+
+/* =========================================
+   STEP PROGRESS INDICATOR
+========================================= */
+
+.ec-register-progress {
+  margin-bottom: 30px;
+}
+
+.ec-register-progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--auth-muted);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.ec-register-progress-label span:first-child {
+  color: var(--auth-primary);
+  font-weight: 750;
+  letter-spacing: 0.8px;
+}
+
+.ec-register-progress-track {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.ec-register-progress-track span {
+  height: 6px;
+  border-radius: 10px;
+  background: var(--auth-border);
+}
+
+.ec-register-progress-track .is-complete {
+  background: var(--auth-primary);
+}
+
+
+/* =========================================
+   ACCOUNT TYPE SELECTION
+========================================= */
+
+.ec-role-options {
+  display: grid;
+  gap: 16px;
+}
+
+.ec-role-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+
+  text-align: left;
+  padding: 24px 20px;
+  min-height: 120px;
+
+  background: #ffffff;
+  color: var(--auth-primary);
+
+  border: 1px solid var(--auth-border);
+  border-radius: 14px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.ec-role-card:hover {
+  border-color: var(--auth-primary);
+  background: var(--auth-mint);
+
+  box-shadow: 0 4px 15px rgba(17, 94, 89, 0.06);
+}
+
+.ec-role-icon {
+  display: grid;
+  place-items: center;
+
+  width: 58px;
+  height: 58px;
+
+  border-radius: 14px;
+
+  color: var(--auth-primary);
+  background: var(--auth-mint);
+}
+
+.ec-role-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ec-role-content strong {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--auth-text);
+}
+
+.ec-role-content span {
+  color: var(--auth-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   SELECTED ACCOUNT TYPE
+========================================= */
+
+.ec-selected-role {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 16px;
+  margin-bottom: 22px;
+
+  background: var(--auth-mint);
+  border: 1px solid var(--auth-border);
+  border-radius: 10px;
+
+  color: var(--auth-primary);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.ec-selected-role button {
+  min-height: 44px;
+  padding: 5px 8px;
+
+  border: none;
+  background: transparent;
+
+  color: var(--auth-primary);
+  font-size: 14px;
+  font-weight: 700;
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+
+/* =========================================
+   FORM GUIDANCE
+========================================= */
+
+.ec-register-hint {
+  font-size: 13px;
+  color: var(--auth-muted);
+  line-height: 1.5;
+}
+
+.ec-register-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 16px;
+
+  border: 1px solid var(--auth-border);
+  border-radius: 10px;
+
+  background: var(--auth-mint);
+  color: var(--auth-primary);
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ec-register-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ec-register-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 10px;
+
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+
+  color: var(--auth-primary);
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.ec-register-back:hover {
+  background: var(--auth-mint);
+}
+
+.ec-register-back:disabled,
+.ec-selected-role button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   ACCOUNT CREATION SUCCESS
+========================================= */
+
+.ec-register-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding-block: 30px;
+  text-align: center;
+}
+
+.ec-register-success > svg {
+  color: var(--auth-primary);
+}
+
+.ec-register-success h1 {
+  font-size: 34px;
+  color: var(--auth-text);
+}
+
+.ec-register-success p {
+  color: var(--auth-muted);
+  font-size: 17px;
+}
+
+
+/* =========================================
+   SIMPLE MODE ACCESSIBILITY
+========================================= */
+
+:root[data-ec-mode="simple"] .ec-register-page
+.ec-auth-layout {
+  max-width: 700px;
+}
+
+:root[data-ec-mode="simple"] .ec-role-card {
+  min-height: 140px;
+  border: 2px solid var(--auth-primary);
+  padding: 24px;
+}
+
+:root[data-ec-mode="simple"] .ec-role-content strong {
+  font-size: 24px;
+}
+
+:root[data-ec-mode="simple"] .ec-role-content span {
+  font-size: 19px;
+}
+
+:root[data-ec-mode="simple"] .ec-register-progress-label,
+:root[data-ec-mode="simple"] .ec-selected-role,
+:root[data-ec-mode="simple"] .ec-selected-role button,
+:root[data-ec-mode="simple"] .ec-register-notice,
+:root[data-ec-mode="simple"] .ec-register-hint,
+:root[data-ec-mode="simple"] .ec-register-back {
+  font-size: 18px;
+}
+
+:root[data-ec-mode="simple"] .ec-register-page
+.ec-auth-form {
+  gap: 26px;
+}
+
+:root[data-ec-mode="simple"] .ec-register-back {
+  min-height: 56px;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+  .ec-register-page .ec-auth-layout {
+    max-width: 640px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .ec-role-card {
+    padding: 18px 14px;
+    gap: 12px;
+  }
+
+  .ec-role-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ec-role-content strong {
+    font-size: 17px;
+  }
+
+  .ec-role-content span {
+    font-size: 14px;
+  }
+
+  .ec-register-progress-label {
+    font-size: 12px;
+  }
+
+  :root[data-ec-mode="simple"] .ec-role-card {
+    padding: 18px 12px;
+  }
+
+  :root[data-ec-mode="simple"] .ec-role-content strong {
+    font-size: 21px;
+  }
+
+  :root[data-ec-mode="simple"] .ec-role-content span {
+    font-size: 18px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ec-role-card {
+    transition: none;
+  }
+
+}
