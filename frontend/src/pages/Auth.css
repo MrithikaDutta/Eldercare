@@ -1,0 +1,516 @@
+
+/* =========================================
+   ELDERCARE AUTHENTICATION DESIGN SYSTEM
+========================================= */
+
+.ec-auth-page {
+  --auth-primary: #115e59;
+  --auth-dark: #0b4945;
+  --auth-cream: #f8f7f2;
+  --auth-mint: #e8f4ef;
+  --auth-text: #172b2b;
+  --auth-muted: #526564;
+  --auth-border: #d9e3df;
+
+  background: var(--auth-cream);
+  min-height: 85vh;
+  padding: 64px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-family: Inter, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  color: var(--auth-text);
+  line-height: 1.6;
+}
+
+.ec-auth-page *,
+.ec-auth-page *::before,
+.ec-auth-page *::after {
+  box-sizing: border-box;
+}
+
+.ec-auth-page h1,
+.ec-auth-page h2,
+.ec-auth-page p {
+  margin: 0;
+}
+
+.ec-auth-page a {
+  text-decoration: none;
+}
+
+.ec-auth-page button,
+.ec-auth-page input {
+  font-family: inherit;
+}
+
+.ec-auth-page :focus-visible {
+  outline: 3px solid #a15c16;
+  outline-offset: 4px;
+}
+
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.ec-auth-layout {
+  width: 100%;
+  max-width: 1080px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  background: #ffffff;
+  border: 1px solid var(--auth-border);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 45px rgba(23, 43, 43, 0.05);
+}
+
+
+/* =========================================
+   LEFT SIDE — FORM
+========================================= */
+
+.ec-auth-form-panel {
+  padding: clamp(28px, 5vw, 64px);
+  min-width: 0;
+}
+
+.ec-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 38px;
+}
+
+.ec-auth-brand img {
+  display: block;
+  width: 185px;
+  max-width: 100%;
+  height: auto;
+}
+
+.ec-auth-heading {
+  margin-bottom: 30px;
+}
+
+.ec-auth-eyebrow {
+  display: block;
+  color: var(--auth-primary);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.ec-auth-heading h1 {
+  font-size: clamp(34px, 4vw, 46px);
+  font-weight: 750;
+  color: var(--auth-text);
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+}
+
+.ec-auth-heading p {
+  color: var(--auth-muted);
+  font-size: 16px;
+  margin-top: 12px;
+}
+
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.ec-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ec-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ec-auth-field label {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--auth-text);
+}
+
+.ec-auth-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  background: #ffffff;
+  border: 1px solid var(--auth-border);
+  border-radius: 10px;
+  padding: 0 15px;
+  color: var(--auth-muted);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ec-auth-input > svg {
+  flex-shrink: 0;
+}
+
+.ec-auth-input:focus-within {
+  border-color: var(--auth-primary);
+  box-shadow: 0 0 0 3px rgba(17, 94, 89, 0.12);
+}
+
+.ec-auth-input input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--auth-text);
+  font-size: 16px;
+  padding: 10px 0;
+}
+
+.ec-auth-input input::placeholder {
+  color: #647774;
+}
+
+.ec-password-toggle {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  color: var(--auth-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.ec-password-toggle:hover {
+  color: var(--auth-primary);
+  background: var(--auth-mint);
+}
+
+
+/* =========================================
+   VALIDATION AND ERROR MESSAGES
+========================================= */
+
+.ec-auth-input.ec-input-error {
+  border-color: #b91c1c;
+}
+
+.ec-auth-error {
+  font-size: 14px;
+  color: #b91c1c;
+}
+
+.ec-auth-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.ec-auth-alert svg {
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   PRIMARY SIGN IN BUTTON
+========================================= */
+
+.ec-auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 56px;
+  width: 100%;
+
+  border: none;
+  border-radius: 10px;
+  background: var(--auth-primary);
+  color: #ffffff;
+
+  font-size: 17px;
+  font-weight: 700;
+  padding: 14px 20px;
+  cursor: pointer;
+
+  transition: background 0.2s;
+}
+
+.ec-auth-submit:hover:not(:disabled) {
+  background: var(--auth-dark);
+}
+
+.ec-auth-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.ec-auth-spinner {
+  animation: ec-auth-spin 0.9s linear infinite;
+}
+
+@keyframes ec-auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================
+   REGISTER AND BACK LINKS
+========================================= */
+
+.ec-auth-switch {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--auth-border);
+  text-align: center;
+  color: var(--auth-muted);
+  font-size: 15px;
+}
+
+.ec-auth-switch a {
+  display: inline-block;
+  color: var(--auth-primary);
+  font-weight: 700;
+  padding: 8px;
+}
+
+.ec-auth-switch a:hover {
+  text-decoration: underline;
+}
+
+.ec-auth-back {
+  display: inline-flex;
+  color: var(--auth-muted);
+  font-size: 14px;
+  margin-top: 20px;
+  padding: 8px 0;
+}
+
+.ec-auth-back:hover {
+  color: var(--auth-primary);
+  text-decoration: underline;
+}
+
+
+/* =========================================
+   RIGHT SIDE — BRAND INFORMATION
+========================================= */
+
+.ec-auth-visual {
+  background: var(--auth-primary);
+  color: #ffffff;
+  padding: clamp(30px, 5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  min-width: 0;
+}
+
+.ec-auth-visual-content {
+  position: relative;
+}
+
+.ec-auth-visual-icon {
+  width: 82px;
+  height: 82px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 30px;
+}
+
+.ec-auth-visual-label {
+  display: block;
+  color: #d3ebe3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.ec-auth-visual h2 {
+  color: #ffffff;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -1.3px;
+  margin-bottom: 20px;
+}
+
+.ec-auth-visual p {
+  color: #e1f3ee;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.ec-auth-features {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 30px;
+}
+
+.ec-auth-features > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.ec-auth-features svg {
+  color: #c6e8dc;
+  flex-shrink: 0;
+}
+
+.ec-auth-visual-bottom {
+  color: #d3ebe3;
+  font-size: 13px;
+  margin-top: 48px;
+}
+
+
+/* =========================================
+   ELDERLY-FRIENDLY SIMPLE MODE
+========================================= */
+
+:root[data-ec-mode="simple"] .ec-auth-layout {
+  grid-template-columns: 1fr;
+  max-width: 660px;
+}
+
+:root[data-ec-mode="simple"] .ec-auth-visual {
+  display: none;
+}
+
+:root[data-ec-mode="simple"] .ec-auth-eyebrow {
+  display: none;
+}
+
+:root[data-ec-mode="simple"] .ec-auth-brand {
+  margin-bottom: 24px;
+}
+
+:root[data-ec-mode="simple"] .ec-auth-heading p,
+:root[data-ec-mode="simple"] .ec-auth-field label,
+:root[data-ec-mode="simple"] .ec-auth-input input,
+:root[data-ec-mode="simple"] .ec-auth-switch,
+:root[data-ec-mode="simple"] .ec-auth-back {
+  font-size: 20px;
+}
+
+:root[data-ec-mode="simple"] .ec-auth-input {
+  min-height: 68px;
+  border-width: 2px;
+}
+
+:root[data-ec-mode="simple"] .ec-auth-input input {
+  min-height: 64px;
+}
+
+:root[data-ec-mode="simple"] .ec-auth-submit {
+  min-height: 68px;
+  font-size: 22px;
+}
+
+:root[data-ec-mode="simple"] .ec-auth-error,
+:root[data-ec-mode="simple"] .ec-auth-alert {
+  font-size: 18px;
+}
+
+:root[data-ec-mode="simple"] .ec-auth-form {
+  gap: 28px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+  .ec-auth-layout {
+    max-width: 620px;
+    grid-template-columns: 1fr;
+  }
+
+  .ec-auth-visual {
+    display: none;
+  }
+
+  .ec-auth-page {
+    padding: 40px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .ec-auth-page {
+    padding: 20px 12px;
+    align-items: flex-start;
+  }
+
+  .ec-auth-layout {
+    border-radius: 16px;
+  }
+
+  .ec-auth-form-panel {
+    padding: 26px 20px;
+  }
+
+  .ec-auth-brand {
+    margin-bottom: 24px;
+  }
+
+  .ec-auth-brand img {
+    width: 155px;
+  }
+
+  .ec-auth-heading h1 {
+    font-size: 34px;
+  }
+
+  .ec-auth-input {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ec-auth-page * {
+    transition: none !important;
+  }
+
+  .ec-auth-spinner {
+    animation: none;
+  }
+}

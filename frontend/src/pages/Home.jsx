@@ -1,190 +1,76 @@
-import Hero from '../components/Hero';
-import { Heart, Shield, Clock, Users, Star, CheckCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, MessageCircle, Footprints, ShoppingBag, BookOpen, UsersRound, LayoutDashboard, Info, HeartHandshake } from 'lucide-react';
+import Hero from '../components/Hero';
+import '../eldercare.css';
 
-const Home = () => {
-  const services = [
-    {
-      icon: <Heart />,
-      title: "Personal Care",
-      description: "Assistance with daily activities, bathing, grooming, and medication management.",
-      color: "var(--primary-color)"
-    },
-    {
-      icon: <Users />,
-      title: "Companionship",
-      description: "Social interaction, conversation, and emotional support for your loved ones.",
-      color: "#6366f1"
-    },
-    {
-      icon: <Shield />,
-      title: "Medical Support",
-      description: "Professional medical care and health monitoring by qualified staff.",
-      color: "#8b5cf6"
-    },
-    {
-      icon: <Clock />,
-      title: "24/7 Availability",
-      description: "Round-the-clock care services available whenever you need them.",
-      color: "#f59e0b"
-    }
+const activities = [
+  { Icon: MessageCircle, title: 'Social companionship', description: 'Share conversations, stories and meaningful time together.' },
+  { Icon: Footprints, title: 'Walks and outings', description: 'Enjoy gentle walks and everyday outings with company.' },
+  { Icon: ShoppingBag, title: 'Everyday assistance', description: 'Find company for shopping and routine errands.' },
+  { Icon: BookOpen, title: 'Hobbies and recreation', description: 'Spend time reading, playing games or enjoying shared interests.' },
+];
+
+export default function Home() {
+  const loggedIn = Boolean(localStorage.getItem('access'));
+  const simpleActions = [
+    { Icon: UsersRound, title: 'Find a companion', description: 'Browse companions and services.', to: '/services' },
+    { Icon: LayoutDashboard, title: 'My account', description: loggedIn ? 'Open your dashboard.' : 'Log in to your account.', to: loggedIn ? '/dashboard' : '/login' },
+    { Icon: Info, title: 'About ElderCare', description: 'Learn more about this service.', to: '/about' },
   ];
 
   return (
-    <div className="home">
-      <Hero />
-      
-      {/* Services Grid Section */}
-      <section className="services-section section-padding">
-        <div className="container">
-          <div className="section-header">
-            <span className="section-subtitle">What we offer</span>
-            <h2>Tailored Care for Every Family</h2>
-            <p>We provide a wide range of services designed to help seniors live fulfilling, independent lives at home.</p>
-          </div>
-          
-          <div className="services-grid">
-            {services.map((service, index) => (
-              <div key={index} className="service-card-modern">
-                <div className="card-icon" style={{ backgroundColor: service.color + '15', color: service.color }}>
-                  {service.icon}
-                </div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <Link to="/services" className="card-link">
-                  Learn more <ArrowRight size={16} />
-                </Link>
-              </div>
+    <div className="ec-home">
+      <div className="ec-standard-home">
+        <Hero />
+        <section className="ec-section ec-container" aria-labelledby="ec-activities-title">
+          <p className="ec-eyebrow">Everyday support</p>
+          <h2 id="ec-activities-title">Companionship for the moments that matter.</h2>
+          <p className="ec-section-intro">Explore the kinds of non-medical support ElderCare is designed for.</p>
+          <div className="ec-activity-grid">
+            {activities.map(({ Icon, title, description }) => (
+              <article className="ec-activity" key={title}>
+                <div className="ec-activity-icon"><Icon size={26} aria-hidden="true" /></div>
+                <h3>{title}</h3><p>{description}</p>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* About Highlights */}
-      <section className="highlights-section section-padding bg-subtle">
-        <div className="container">
-          <div className="highlights-grid">
-            <div className="highlights-image">
-               <div className="image-stack">
-                  <div className="stack-item item-1"></div>
-                  <div className="stack-item item-2"></div>
-               </div>
+          <Link to="/services" className="ec-text-link">Browse available services <ArrowRight size={18} aria-hidden="true" /></Link>
+        </section>
+        <section className="ec-how" aria-labelledby="ec-how-title">
+          <div className="ec-container ec-section">
+            <p className="ec-eyebrow">Getting started</p>
+            <h2 id="ec-how-title">Start with a simple step.</h2>
+            <div className="ec-steps">
+              <article><span>01</span><h3>Explore</h3><p>Browse available companion services.</p></article>
+              <article><span>02</span><h3>Learn more</h3><p>Review the service details to see what suits your needs.</p></article>
+              <article><span>03</span><h3>Join ElderCare</h3><p>Create an account or log in to get started.</p></article>
             </div>
-            
-            <div className="highlights-content">
-              <span className="section-subtitle">Why Choose Us</span>
-              <h2>A Legacy of Trusted Care</h2>
-              <p className="lead">
-                For over a decade, we've been the bridge between families and the highest quality care professionals.
-              </p>
-              
-              <div className="features-checklist">
-                <div className="check-item">
-                  <div className="check-icon"><CheckCircle size={20} /></div>
-                  <div className="check-text">
-                    <h4>Vetted Professionals</h4>
-                    <p>Every companion undergoes rigorous background checks and interviews.</p>
-                  </div>
-                </div>
-                <div className="check-item">
-                  <div className="check-icon"><CheckCircle size={20} /></div>
-                  <div className="check-text">
-                    <h4>Tailored Matching</h4>
-                    <p>We match you with companions who share similar interests and personalities.</p>
-                  </div>
-                </div>
-                <div className="check-item">
-                  <div className="check-icon"><CheckCircle size={20} /></div>
-                  <div className="check-text">
-                    <h4>Real-time Updates</h4>
-                    <p>Stay connected with daily logs and updates through our dashboard.</p>
-                  </div>
-                </div>
-              </div>
-
-              <Link to="/about" className="btn btn-primary">
-                Explore Our Story
-              </Link>
-            </div>
+            <Link to={loggedIn ? '/dashboard' : '/register'} className="ec-button ec-button-primary">{loggedIn ? 'Open dashboard' : 'Create an account'} <ArrowRight size={20} aria-hidden="true" /></Link>
           </div>
-        </div>
-      </section>
-
-      {/* Stats Banner */}
-      <section className="stats-banner">
-        <div className="container">
-          <div className="stats-grid-modern">
-            <div className="stat-item-modern">
-              <h3>500+</h3>
-              <p>Happy Families</p>
-            </div>
-            <div className="stat-item-modern">
-              <h3>120+</h3>
-              <p>Care Experts</p>
-            </div>
-            <div className="stat-item-modern">
-              <h3>98%</h3>
-              <p>Satisfaction Rate</p>
-            </div>
-            <div className="stat-item-modern">
-              <h3>15+</h3>
-              <p>Cities Covered</p>
-            </div>
+        </section>
+        <section className="ec-container ec-section">
+          <div className="ec-join">
+            <HeartHandshake size={42} strokeWidth={1.5} aria-hidden="true" />
+            <div><h2>Make a difference in someone's day.</h2><p>Interested in offering companionship? Create an account to get started.</p></div>
+            <Link to={loggedIn ? '/dashboard' : '/register'} className="ec-button ec-button-white">{loggedIn ? 'My dashboard' : 'Become a companion'} <ArrowRight size={20} aria-hidden="true" /></Link>
           </div>
+        </section>
+      </div>
+      <section className="ec-simple-home ec-container" aria-labelledby="ec-simple-title">
+        <p className="ec-eyebrow">Welcome to ElderCare</p>
+        <h1 id="ec-simple-title">How can we help you today?</h1>
+        <p>Choose one of the options below.</p>
+        <div className="ec-simple-actions">
+          {simpleActions.map(({ Icon, title, description, to }) => (
+            <Link key={to} to={to} className="ec-simple-action">
+              <Icon size={34} aria-hidden="true" />
+              <div><h2>{title}</h2><p>{description}</p></div>
+              <ArrowRight size={26} aria-hidden="true" />
+            </Link>
+          ))}
         </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="testimonials-section section-padding">
-        <div className="container">
-          <div className="section-header">
-            <span className="section-subtitle">Testimonials</span>
-            <h2>Voices of Trust</h2>
-          </div>
-          
-          <div className="testimonials-grid-modern">
-            <div className="testimonial-card-modern">
-              <div className="quote-icon">"</div>
-              <p>The care team has been absolutely wonderful with my mother. They treat her with such kindness and respect. I couldn't ask for better care.</p>
-              <div className="author-info">
-                <div className="author-avatar">SJ</div>
-                <div className="author-details">
-                  <strong>Sarah Johnson</strong>
-                  <span>Daughter of care recipient</span>
-                </div>
-              </div>
-            </div>
-            
-            <div className="testimonial-card-modern">
-              <div className="quote-icon">"</div>
-              <p>Professional, caring, and reliable. ElderCare has given our family peace of mind knowing dad is in good hands. The matching process was spot on.</p>
-              <div className="author-info">
-                <div className="author-avatar">MC</div>
-                <div className="author-details">
-                  <strong>Michael Chen</strong>
-                  <span>Son of care recipient</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="final-cta section-padding">
-        <div className="container">
-          <div className="cta-box">
-            <h2>Ready to find the perfect companion?</h2>
-            <p>Join thousands of families who trust ElderCare for their loved ones' well-being.</p>
-            <div className="cta-actions">
-              <Link to="/register" className="btn btn-white btn-large">Get Started Today</Link>
-              <Link to="/contact" className="btn btn-outline-white btn-large">Contact Support</Link>
-            </div>
-          </div>
-        </div>
+        {!loggedIn && <Link to="/register" className="ec-text-link">New to ElderCare? Create an account</Link>}
       </section>
     </div>
   );
-};
-
-export default Home;
+}
